@@ -22,9 +22,11 @@ const GITHUB_URL = 'https://github.com/marcolobato/erg-games';
 // Art from the pitch slides. hero.png is the slide's pixel art at its own size
 // (160 x 90), drawn large with crisp pixels.
 const HERO = '/images/rowing-games/hero.png';
+// Each game as a 6 second loop from a real row: a hit, then a miss. The same videos as the
+// Rowing Games field note. The still image is the poster, shown until the video plays.
 const SHOTS = [
-  { src: '/images/rowing-games/pyramid-darts.webp', name: 'Pyramid Darts', alt: 'Pyramid Darts mid-workout: a crosshair on a target, the stroke rate, and the power curve' },
-  { src: '/images/rowing-games/skipping-stones.webp', name: 'Skipping Stones', alt: 'Skipping Stones mid-workout: stones landing on the water target, and power bars' },
+  { video: '/images/writing/erg-games/09-pyramid-darts.mp4', poster: '/images/rowing-games/pyramid-darts.webp', name: 'Pyramid Darts', label: 'Pyramid Darts in landscape, replaying a real row: a dart on the bull, then a miss when the stroke rate jumps to 31' },
+  { video: '/images/writing/erg-games/08-skipping-stones.mp4', poster: '/images/rowing-games/skipping-stones.webp', name: 'Skipping Stones', label: 'Skipping Stones in landscape with the power bars, replaying a real row: a stone on the bull, then one that falls short when the stroke rate jumps to 31' },
 ];
 
 const title = 'Rowing Games: rowing machine games for your phone';
@@ -125,7 +127,10 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
       <aside class="shots" aria-label="Screenshots">
         {SHOTS.map((s) => (
           <figure class="shot">
-            <img src={s.src} alt={s.alt} width="901" height="553" loading="lazy" decoding="async" />
+            {/* autoplay + muted + loop plays it like a GIF; playsinline keeps it in the page on iPhone;
+                controls lets people pause it, which WCAG asks for on motion over 5 s */}
+            <video src={s.video} poster={s.poster} aria-label={s.label} width="1280" height="592"
+              autoplay muted loop playsinline controls></video>
             <figcaption>{s.name}</figcaption>
           </figure>
         ))}
@@ -269,7 +274,7 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
   /* Screenshots framed like the slides: navy frame, cream caption bar */
   .shots { display: grid; gap: 20px; }
   .shot { margin: 0; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--ink); }
-  .shot img { display: block; width: 100%; height: auto; }
+  .shot img, .shot video { display: block; width: 100%; height: auto; }
   .shot figcaption { padding: 10px 14px; color: var(--cream); font: 500 16px/1.3 var(--sans); }
 
   /* Navy sign-up bar */

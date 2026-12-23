@@ -92,7 +92,7 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
           </p>
           <div class="actions">
             <a class="btn primary" href={GAME_URL}>Try it on your phone</a>
-            <a class="btn" href={GOOGLE_FORM_URL}>Get new games by email</a>
+            <a class="btn" href={GOOGLE_FORM_URL}>Sign up for new games</a>
           </div>
         </section>
 
@@ -167,7 +167,8 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
           <Fragment> <a href={POST_URL}>Read how I built it.</a></Fragment>
         )}
       </p>
-      <p>
+      <!-- The legal line, as fine print: smaller and in italics -->
+      <p class="fine-print">
         Rowing Games is an independent project. It is not affiliated with, endorsed by, or
         sponsored by Concept2, Inc. Concept2 is a trademark of Concept2, Inc., named here only to
         say what the games work with.
@@ -381,4 +382,7 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
   }
   .foot p { margin: 4px 0; }
   .foot a { display: inline-block; padding-block: 6px; }
+  /* Fine print: the Concept2 disclaimer. Smaller and italic so it reads as legal copy,
+     with the same color as the rest of the footer so it keeps its contrast. */
+  .foot .fine-print { margin-top: 12px; font-size: 13px; font-style: italic; line-height: 1.5; max-width: 72ch; }
 </style>

@@ -12,12 +12,11 @@ const GAME_URL = 'https://marcolobato.github.io/erg-games/';
 // The Google Form for sign-ups. Both sign-up buttons use it.
 const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeDrxfbaVYRNm-O038jh8huMNLeWmB7XNH7ttclp_NcnEmQ2Q/viewform';
 
-// The field note link stays hidden until the post is live. Flip to true then.
-const SHOW_POST = false;
-const POST_URL = '/writing/erg-games';
+// The field note is live, so the footer links to it. Set to false to hide the link.
+const SHOW_POST = true;
+const POST_URL = '/writing/erg-games/';
 
 const BLUEFY_URL = 'https://apps.apple.com/us/app/bluefy-web-ble-browser/id1492822055';
-const GITHUB_URL = 'https://github.com/marcolobato/erg-games';
 
 // Art from the pitch slides. hero.png is the slide's pixel art at its own size
 // (160 x 90), drawn large with crisp pixels.
@@ -51,7 +50,10 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Marco Lobato" />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/svg+xml" href="/mlobato-favicon.svg" />
+    <!-- The rower from the pitch art, without the sky or the water. The PNG on the sky color
+         is for a phone's home screen, which fills a see-through icon with black. -->
+    <link rel="icon" type="image/svg+xml" href="/images/rowing-games/favicon.svg" />
+    <link rel="apple-touch-icon" href="/images/rowing-games/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,8 +67,18 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
     <!-- Art band: the pitch slide's pixel art, with the name on the sky -->
     <header class="band" style={`--hero: url(${HERO})`}>
       <div class="band-inner">
-        <h1 class="wordmark">Rowing<br />Games</h1>
-        <p class="tagline">Rowing games that keep your pace.</p>
+        <!-- A solid card, so the stone's path in the art never runs through the name -->
+        <div class="title-card">
+          <h1 class="wordmark">Rowing<br />Games</h1>
+          <p class="tagline">Games that keep your rows on pace and on target.</p>
+        </div>
+        <!-- One switch for every moving thing on the page (the two game videos). WCAG 2.2.2.
+             The label says what a press will do. -->
+        <button class="btn motion" id="motion-btn" type="button">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5v14l11-7z" /></svg>
+          <span class="motion-label">Pause animations</span>
+        </button>
       </div>
     </header>
 
@@ -87,7 +99,7 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
         <section aria-labelledby="how">
           <h2 id="how">How it works</h2>
           <ol class="steps">
-            <li>Put your phone on the rower.</li>
+            <li>Mount your phone on the rower.</li>
             {/* One <span>, so the grid sees the text and the link as one item. Without it the
                 link becomes its own grid cell and drops into the number column. */}
             <li><span>
@@ -129,10 +141,11 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
       <aside class="shots" aria-label="Screenshots">
         {SHOTS.map((s) => (
           <figure class="shot">
-            {/* autoplay + muted + loop plays it like a GIF; playsinline keeps it in the page on iPhone;
-                controls lets people pause it, which WCAG asks for on motion over 5 s */}
+            {/* muted + loop plays it like a GIF; playsinline keeps it in the page on iPhone;
+                controls lets people pause one video. No autoplay here: the script below starts
+                the videos unless motion is paused, so reduced motion never sees them move. */}
             <video src={s.video} poster={s.poster} aria-label={s.label} width="1280" height="592"
-              autoplay muted loop playsinline controls></video>
+              muted loop playsinline controls preload="metadata"></video>
             <figcaption>{s.name}</figcaption>
           </figure>
         ))}
@@ -154,9 +167,38 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
           <Fragment> <a href={POST_URL}>Read how I built it.</a></Fragment>
         )}
       </p>
-      <p>Code on <a href={GITHUB_URL}>GitHub</a>.</p>
-      <p>Not made by or connected to Concept2.</p>
+      <p>
+        Rowing Games is an independent project. It is not affiliated with, endorsed by, or
+        sponsored by Concept2, Inc. Concept2 is a trademark of Concept2, Inc., named here only to
+        say what the games work with.
+      </p>
     </footer>
+
+    <script>
+      // The pause switch for every moving thing on the page (WCAG 2.2.2, Pause, Stop, Hide).
+      // Motion starts paused for anyone whose device asks for reduced motion.
+      // The choice is remembered, so it stays the same on the next visit.
+      const btn = document.getElementById('motion-btn') as HTMLButtonElement;
+      const videos = Array.from(document.querySelectorAll('video'));
+      const KEY = 'rowing-games-motion';
+      let saved: string | null = null;
+      try { saved = localStorage.getItem(KEY); } catch { /* storage can be blocked */ }
+      let paused = saved ? saved === 'paused' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function apply() {
+        // play() can be refused (for example in Low Power Mode); the poster then stays, which is fine
+        videos.forEach((v) => (paused ? v.pause() : v.play().catch(() => {})));
+        btn.querySelector('.motion-label')!.textContent = paused ? 'Play animations' : 'Pause animations';
+        btn.querySelector('.i-pause')!.toggleAttribute('hidden', paused);
+        btn.querySelector('.i-play')!.toggleAttribute('hidden', !paused);
+      }
+      btn.addEventListener('click', () => {
+        paused = !paused;
+        try { localStorage.setItem(KEY, paused ? 'paused' : 'playing'); } catch { /* not saved, still works */ }
+        apply();
+      });
+      apply();
+    </script>
   </body>
 </html>
 
@@ -182,23 +224,56 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
   }
   a { color: var(--ink); text-underline-offset: 3px; }
   a:focus-visible, .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  button.btn { cursor: pointer; }
 
   /* Art band */
   .band {
     background-color: var(--sky);
     background-image: var(--hero);
-    background-size: cover;
-    background-position: 70% 100%;
+    background-repeat: no-repeat;
     image-rendering: -webkit-optimize-contrast;
     image-rendering: pixelated;
-    min-height: min(62vw, 560px);
     border-bottom: 3px solid var(--ink);
+    /* Phone: the whole picture as a strip across the top, the name below it on the sky.
+       The art is 16:9, so a top padding of 56.25% of the width (9 / 16) is exactly its height.
+       That way the stone at the top of the art is never cut off, and the card can't cover it. */
+    background-size: 100% auto;
+    background-position: top center;
+    padding-top: 56.25vw;
+  }
+  @media (min-width: 700px) {
+    /* Wider screens: the band is as tall as the art at full width (9 / 16 of the width,
+       56.25vw), so it shows top to bottom and the stone stays in view. The 85vh cap keeps
+       it from filling a tall screen; past the cap it trims mostly from the bottom (y 20%),
+       never the stone at the top. (aspect-ratio would also shrink the band's width at the
+       cap, leaving a gap on the right, so this uses a min-height instead.) */
+    .band {
+      padding-top: 0;
+      min-height: min(56.25vw, 85vh);
+      background-size: cover;
+      background-position: 70% 20%;
+    }
   }
   .band-inner {
     max-width: 1120px;
     margin: 0 auto;
-    padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 32px) 0;
+    padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 32px) 24px;
+    /* Title card on the left, the pause switch on the right. They stack on a narrow phone. */
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
   }
+  /* The name sits on a solid card in the page's own sky and navy, like the screenshot cards,
+     so the pixel art can't make it hard to read at any screen size */
+  .title-card {
+    background: var(--sky);
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+    padding: clamp(14px, 2.5vw, 24px) clamp(16px, 3vw, 28px);
+  }
+  /* The pause switch: the page's button, a little smaller, on the sky so it reads on the art */
+  .btn.motion { min-height: 44px; padding: 8px 14px; gap: 8px; font-size: 16px; background: var(--sky); }
+  .btn.motion:hover { background: var(--ink); color: var(--cream); }
+  .btn.motion svg { width: 18px; height: 18px; fill: currentColor; }
+  .btn.motion svg[hidden] { display: none; }
   .wordmark {
     margin: 0;
     font: 700 clamp(48px, 10vw, 112px)/0.95 var(--sans);
@@ -207,7 +282,16 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
   .tagline {
     margin: 14px 0 0;
     font-size: clamp(17px, 2.2vw, 22px);
-    max-width: 18ch;
+    max-width: 24ch;
+  }
+  /* Wider screens: the open sky in the art is its left quarter, left of the stone's dotted path.
+     Sizes here use vw (a share of the screen's width), like the art itself, so the card
+     stays in that patch of sky at any width. This sits after the rules above so it wins. */
+  @media (min-width: 700px) {
+    .band-inner { max-width: none; padding: 3vw 3vw 24px; }
+    .title-card { max-width: 26vw; }
+    .wordmark { font-size: clamp(40px, 5.5vw, 112px); }
+    .tagline { font-size: clamp(15px, 1.4vw, 22px); max-width: none; }
   }
 
   /* Two columns, like a game page: details left, screenshots right */

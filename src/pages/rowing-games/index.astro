@@ -1,0 +1,293 @@
+---
+// rowing-games/index.astro: standalone landing page for Rowing Games, at /rowing-games.
+// It stands on its own: no site nav, no site footer, none of the site's theme.
+// The look comes from Marco's Rowing Games pitch slides: Rubik, the pale PM5 blue,
+// deep navy, a cream accent and the pixel art of a skipping stone over the target.
+// The game's own mono font (JetBrains Mono) is used for small labels.
+// The layout borrows the shape of a game page in a game store: art band on top,
+// a title block and details on the left, screenshots down the right.
+// All styles live in this file and touch no other page.
+
+const GAME_URL = 'https://marcolobato.github.io/erg-games/';
+// The Google Form for sign-ups. Both sign-up buttons use it.
+const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeDrxfbaVYRNm-O038jh8huMNLeWmB7XNH7ttclp_NcnEmQ2Q/viewform';
+
+// The field note link stays hidden until the post is live. Flip to true then.
+const SHOW_POST = false;
+const POST_URL = '/writing/erg-games';
+
+const BLUEFY_URL = 'https://apps.apple.com/us/app/bluefy-web-ble-browser/id1492822055';
+const GITHUB_URL = 'https://github.com/marcolobato/erg-games';
+
+// Art from the pitch slides. hero.png is the slide's pixel art at its own size
+// (160 x 90), drawn large with crisp pixels.
+const HERO = '/images/rowing-games/hero.png';
+const SHOTS = [
+  { src: '/images/rowing-games/pyramid-darts.webp', name: 'Pyramid Darts', alt: 'Pyramid Darts mid-workout: a crosshair on a target, the stroke rate, and the power curve' },
+  { src: '/images/rowing-games/skipping-stones.webp', name: 'Skipping Stones', alt: 'Skipping Stones mid-workout: stones landing on the water target, and power bars' },
+];
+
+const title = 'Rowing Games: rowing machine games for your phone';
+const description =
+  'Short, structured 15-minute rows on your Concept2. Your phone reads the rower live and turns holding your pace into a game.';
+const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="author" content="Marco Lobato" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#cfe0f0" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marco Lobato" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/mlobato-favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="rg">
+    <!-- Art band: the pitch slide's pixel art, with the name on the sky -->
+    <header class="band" style={`--hero: url(${HERO})`}>
+      <div class="band-inner">
+        <h1 class="wordmark">Rowing<br />Games</h1>
+        <p class="tagline">Rowing games that keep your pace.</p>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="main-col">
+        <section class="intro" aria-label="About the game">
+          <p class="maker">Made by Marco Lobato</p>
+          <p class="lede">
+            Short, structured 15-minute rows on your Concept2. Your phone reads the rower live and
+            turns holding your pace into a game.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href={GAME_URL}>Try it on your phone</a>
+            <a class="btn" href={GOOGLE_FORM_URL}>Get new games by email</a>
+          </div>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How it works</h2>
+          <ol class="steps">
+            <li>Put your phone on the rower.</li>
+            <li>
+              Open Rowing Games. On iPhone, use the <a href={BLUEFY_URL}>Bluefy browser</a>. On
+              Android or a laptop, use Chrome.
+            </li>
+            <li>Wake the PM5, tap Connect, and pick a game.</li>
+            <li>Row for 15 minutes. Hold the pace and the effort you pick.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="games">
+          <h2 id="games">The games</h2>
+          <ul class="games">
+            <li><strong>Pyramid Darts:</strong> a crosshair follows your stroke rate. Stay on target and hit the bullseye.</li>
+            <li><strong>Skipping Stones:</strong> a strong stroke skips the stone far. A weak one sinks it short.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="real">
+          <h2 id="real">Made for real rows</h2>
+          <ul class="ticks">
+            <li>Pause any time, and pick up where you stopped.</li>
+            <li>A metronome counts you into each stroke.</li>
+            <li>Light and dark mode, easy to read from the seat.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="need" class="specs">
+          <h2 id="need">What you need</h2>
+          <ul class="ticks">
+            <li>A Concept2 rower with a PM5 monitor.</li>
+            <li>On iPhone, the Bluefy browser. Safari can't connect to the rower.</li>
+            <li>At home, a laptop with Chrome works too.</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="shots" aria-label="Screenshots">
+        {SHOTS.map((s) => (
+          <figure class="shot">
+            <img src={s.src} alt={s.alt} width="901" height="553" loading="lazy" decoding="async" />
+            <figcaption>{s.name}</figcaption>
+          </figure>
+        ))}
+      </aside>
+    </main>
+
+    <!-- Sign-up: the navy bar from the slides -->
+    <section class="signup" aria-labelledby="more">
+      <div class="signup-inner">
+        <h2 id="more">Want more games?</h2>
+        <p>I'm testing if rowers want more. Sign up and I'll send new games and ask what you think.</p>
+        <a class="btn cream" href={GOOGLE_FORM_URL}>Sign up</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>
+        Made by Marco Lobato in Boulder.{SHOW_POST && (
+          <Fragment> <a href={POST_URL}>Read how I built it.</a></Fragment>
+        )}
+      </p>
+      <p>Code on <a href={GITHUB_URL}>GitHub</a>.</p>
+      <p>Not made by or connected to Concept2.</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  /* Tokens from the pitch slides */
+  .rg {
+    --sky: #cfe0f0;      /* slide background, same as the game's light mode */
+    --ink: #13203a;      /* deep navy text */
+    --ink-soft: #3f5278;
+    --cream: #fff4e2;    /* text on the navy bar */
+    --line: #13203a;
+    --mint: #c9ead2;     /* from the pixel water */
+    --sans: 'Rubik', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  :global(html), :global(body) { margin: 0; }
+  .rg {
+    background: var(--sky);
+    color: var(--ink);
+    font: 400 17px/1.55 var(--sans);
+    overflow-x: clip;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  /* Art band */
+  .band {
+    background-color: var(--sky);
+    background-image: var(--hero);
+    background-size: cover;
+    background-position: 70% 100%;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: pixelated;
+    min-height: min(62vw, 560px);
+    border-bottom: 3px solid var(--ink);
+  }
+  .band-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 32px) 0;
+  }
+  .wordmark {
+    margin: 0;
+    font: 700 clamp(48px, 10vw, 112px)/0.95 var(--sans);
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    margin: 14px 0 0;
+    font-size: clamp(17px, 2.2vw, 22px);
+    max-width: 18ch;
+  }
+
+  /* Two columns, like a game page: details left, screenshots right */
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 40px) clamp(16px, 4vw, 32px) 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  @media (min-width: 880px) {
+    .page { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+    .shots { position: sticky; top: 24px; }
+  }
+  .main-col { display: flex; flex-direction: column; gap: 32px; }
+
+  .maker {
+    margin: 0 0 6px;
+    font: 700 13px/1.4 var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+  .lede { margin: 0; font-size: clamp(19px, 2.2vw, 22px); line-height: 1.45; max-width: 34ch; }
+
+  h2 { margin: 0 0 12px; font: 700 clamp(24px, 3vw, 30px)/1.15 var(--sans); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 12px 20px;
+    font: 500 18px/1.2 var(--sans);
+    text-decoration: none;
+    color: var(--ink);
+    background: transparent;
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+  }
+  .btn.primary { background: var(--ink); color: var(--cream); }
+  .btn:hover { background: var(--ink); color: var(--cream); }
+  .btn.cream { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .btn.cream:hover { background: var(--sky); border-color: var(--sky); }
+
+  /* Numbered steps with square pixel-style counters */
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 12px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+  .steps li::before {
+    content: counter(s);
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--cream);
+    font: 700 16px/1 var(--mono);
+  }
+
+  .games { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .games li { padding: 14px 16px; border: 3px solid var(--ink); border-radius: 6px; background: var(--mint); }
+
+  /* Ticked lists, with a small square like a pixel */
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ticks li { position: relative; padding-left: 24px; }
+  .ticks li::before {
+    content: ''; position: absolute; left: 2px; top: 0.6em;
+    width: 10px; height: 10px; background: var(--ink);
+  }
+
+  /* Screenshots framed like the slides: navy frame, cream caption bar */
+  .shots { display: grid; gap: 20px; }
+  .shot { margin: 0; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--ink); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { padding: 10px 14px; color: var(--cream); font: 500 16px/1.3 var(--sans); }
+
+  /* Navy sign-up bar */
+  .signup { background: var(--ink); color: var(--cream); }
+  .signup-inner {
+    max-width: 1120px; margin: 0 auto;
+    padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 32px);
+    display: grid; gap: 14px; justify-items: start;
+  }
+  .signup h2 { margin: 0; font-size: clamp(30px, 4.5vw, 44px); }
+  .signup p { margin: 0; max-width: 46ch; font-size: 19px; }
+  .signup .btn:focus-visible { outline-color: var(--cream); }
+
+  .foot {
+    max-width: 1120px; margin: 0 auto;
+    padding: 24px clamp(16px, 4vw, 32px) 40px;
+    font-size: 15px; color: var(--ink-soft);
+  }
+  .foot p { margin: 4px 0; }
+  .foot a { display: inline-block; padding-block: 6px; }
+</style>

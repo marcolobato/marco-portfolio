@@ -50,7 +50,10 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Marco Lobato" />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/svg+xml" href="/mlobato-favicon.svg" />
+    <!-- The rower from the pitch art, without the sky or the water. The PNG on the sky color
+         is for a phone's home screen, which fills a see-through icon with black. -->
+    <link rel="icon" type="image/svg+xml" href="/images/rowing-games/favicon.svg" />
+    <link rel="apple-touch-icon" href="/images/rowing-games/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,7 +70,7 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
         <!-- A solid card, so the stone's path in the art never runs through the name -->
         <div class="title-card">
           <h1 class="wordmark">Rowing<br />Games</h1>
-          <p class="tagline">Games that keep you engaged through 15-minute workouts.</p>
+          <p class="tagline">Games that keep your rows on pace and on target.</p>
         </div>
         <!-- One switch for every moving thing on the page (the two game videos). WCAG 2.2.2.
              The label says what a press will do. -->
@@ -227,12 +230,29 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
   .band {
     background-color: var(--sky);
     background-image: var(--hero);
-    background-size: cover;
-    background-position: 70% 100%;
+    background-repeat: no-repeat;
     image-rendering: -webkit-optimize-contrast;
     image-rendering: pixelated;
-    min-height: min(62vw, 560px);
     border-bottom: 3px solid var(--ink);
+    /* Phone: the whole picture as a strip across the top, the name below it on the sky.
+       The art is 16:9, so a top padding of 56.25% of the width (9 / 16) is exactly its height.
+       That way the stone at the top of the art is never cut off, and the card can't cover it. */
+    background-size: 100% auto;
+    background-position: top center;
+    padding-top: 56.25vw;
+  }
+  @media (min-width: 700px) {
+    /* Wider screens: the band is as tall as the art at full width (9 / 16 of the width,
+       56.25vw), so it shows top to bottom and the stone stays in view. The 85vh cap keeps
+       it from filling a tall screen; past the cap it trims mostly from the bottom (y 20%),
+       never the stone at the top. (aspect-ratio would also shrink the band's width at the
+       cap, leaving a gap on the right, so this uses a min-height instead.) */
+    .band {
+      padding-top: 0;
+      min-height: min(56.25vw, 85vh);
+      background-size: cover;
+      background-position: 70% 20%;
+    }
   }
   .band-inner {
     max-width: 1120px;
@@ -263,6 +283,15 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
     margin: 14px 0 0;
     font-size: clamp(17px, 2.2vw, 22px);
     max-width: 24ch;
+  }
+  /* Wider screens: the open sky in the art is its left quarter, left of the stone's dotted path.
+     Sizes here use vw (a share of the screen's width), like the art itself, so the card
+     stays in that patch of sky at any width. This sits after the rules above so it wins. */
+  @media (min-width: 700px) {
+    .band-inner { max-width: none; padding: 3vw 3vw 24px; }
+    .title-card { max-width: 26vw; }
+    .wordmark { font-size: clamp(40px, 5.5vw, 112px); }
+    .tagline { font-size: clamp(15px, 1.4vw, 22px); max-width: none; }
   }
 
   /* Two columns, like a game page: details left, screenshots right */

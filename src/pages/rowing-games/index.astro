@@ -235,12 +235,13 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
     image-rendering: -webkit-optimize-contrast;
     image-rendering: pixelated;
     border-bottom: 3px solid var(--ink);
-    /* Phone: the whole picture as a strip across the top, the name below it on the sky.
-       The art is 16:9, so a top padding of 56.25% of the width (9 / 16) is exactly its height.
-       That way the stone at the top of the art is never cut off, and the card can't cover it. */
+    /* Phone: the name on the sky at the top, the whole picture below it. The art's sky is the
+       same blue as the page, so the two read as one scene. The art is 16:9, so a bottom padding
+       of 56.25% of the width (9 / 16) is exactly its height: the whole picture shows, stone
+       included, and the text never covers it. */
     background-size: 100% auto;
-    background-position: top center;
-    padding-top: 56.25vw;
+    background-position: bottom center;
+    padding-bottom: 56.25vw;
   }
   @media (min-width: 700px) {
     /* Wider screens: the band is as tall as the art at full width (9 / 16 of the width,
@@ -249,7 +250,7 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
        never the stone at the top. (aspect-ratio would also shrink the band's width at the
        cap, leaving a gap on the right, so this uses a min-height instead.) */
     .band {
-      padding-top: 0;
+      padding-bottom: 0;
       min-height: min(56.25vw, 85vh);
       background-size: cover;
       background-position: 70% 20%;
@@ -293,6 +294,13 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
     .title-card { max-width: 26vw; }
     .wordmark { font-size: clamp(40px, 5.5vw, 112px); }
     .tagline { font-size: clamp(15px, 1.4vw, 22px); max-width: none; }
+  }
+  /* Phones and narrow windows: the title sits above the art, on plain sky, so it is already
+     easy to read. The card frame isn't needed there, so it goes. The pause switch stacks
+     under the tagline, lined up on the left, instead of floating to the side. */
+  @media (max-width: 699px) {
+    .band-inner { flex-direction: column; gap: 20px; }
+    .title-card { background: none; border: 0; border-radius: 0; padding: 0; }
   }
 
   /* Two columns, like a game page: details left, screenshots right */

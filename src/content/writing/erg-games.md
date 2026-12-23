@@ -119,7 +119,7 @@ Testing was tiring, too. At some point I got tired of rowing, so I built a pract
 
 ## What’s next
 
-Before I keep building without feedback, I’m making a landing page to see how many people want to try it. [Sign up](/rowing-games) and you get 15-minute workouts for 15 days.
+Before I keep building without feedback, I’m making a [landing page](/rowing-games/) to see how many people want to try it. [Sign up](https://docs.google.com/forms/d/e/1FAIpQLSeDrxfbaVYRNm-O038jh8huMNLeWmB7XNH7ttclp_NcnEmQ2Q/viewform) and you get 15-minute workouts for 15 days.
 
 I think a lot of people only have short windows to work out, like a gap at the gym. I am one of them.
 
@@ -127,4 +127,4 @@ I’m also excited to show it to coaches and people at my gym. I want to learn i
 
 You can [open the game on your phone](https://marcolobato.github.io/erg-games/) now. On iPhone, download the Bluefy browser first,  since Safari can’t connect to the rower. At home, you can use your laptop too.
 
-I’m collecting feedback. If you know someone who’d like to try it, share it with them. And if you’d pay for new games, tell me in the sign-up form.
+I’m collecting feedback. If you know someone who’d like to try it, share it with them. And if you’d pay for new games, tell me in the [sign-up form](https://docs.google.com/forms/d/e/1FAIpQLSeDrxfbaVYRNm-O038jh8huMNLeWmB7XNH7ttclp_NcnEmQ2Q/viewform).

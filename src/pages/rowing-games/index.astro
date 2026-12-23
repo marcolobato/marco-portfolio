@@ -88,10 +88,12 @@ const canonicalURL = new URL('/rowing-games', 'https://marcolobato.info').href;
           <h2 id="how">How it works</h2>
           <ol class="steps">
             <li>Put your phone on the rower.</li>
-            <li>
+            {/* One <span>, so the grid sees the text and the link as one item. Without it the
+                link becomes its own grid cell and drops into the number column. */}
+            <li><span>
               Open Rowing Games. On iPhone, use the <a href={BLUEFY_URL}>Bluefy browser</a>. On
               Android or a laptop, use Chrome.
-            </li>
+            </span></li>
             <li>Wake the PM5, tap Connect, and pick a game.</li>
             <li>Row for 15 minutes. Hold the pace and the effort you pick.</li>
           </ol>

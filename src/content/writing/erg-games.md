@@ -15,10 +15,9 @@ tools:
   - label: "Bluefy browser"
 artifact:
   image: "/images/field-notes/erg-games-artifact.png"
-  caption: "Open the game on your phone"
-  # Links straight to the live game until the Rowing Games landing page exists.
-  # When it does, point this at the landing page instead.
-  href: "https://marcolobato.github.io/erg-games/"
+  caption: "Try Rowing Games and sign up"
+  # Links to the Rowing Games landing page, which links on to the game and the sign-up form.
+  href: "/rowing-games/"
 ---
 
 An erg is a rowing machine. I have a Concept2, and I used to row with Asensei, which pairs structured workouts with video of an instructor. The structure and the cues helped me pace myself and know how hard I was working.
@@ -54,7 +53,7 @@ The aha moment came when Claude got my computer talking to the rower over Blueto
 Then I turned from the technical side to the design: mood boards, a light and a dark look, and features inspired by the PM5, now made for my phone.
 
 ![A mood board from the visual design work](/images/writing/erg-games/02-mood-board.png)
-*[Caption: what the mood board was exploring.]*
+*I stayed close to the PM5’s own screens and games, with a little Game Boy, instead of a mobile UI. Simple games on low-resolution screens have to read well from a distance.*
 
 ![The same game screen in light mode and dark mode, side by side](/images/writing/erg-games/03-light-and-dark.png)
 *Light and dark, both built on the PM5 monitor.*
@@ -102,7 +101,7 @@ So the games had to be designed around a number that shows up after the stroke i
 
 Rhythm needed the same kind of thinking. The game has a metronome with a 3-2-1 count on the way back. In Bluetooth headphones, the sound arrived late. A metronome that lags tells you the wrong moment. Now it leads. With the headphones setting on, it plays 0.2 seconds early.
 
-I found the right timing by rowing with it. My test tools had the app measure how well I answered each cue, at the catch and at the end of the stroke. Over a few workouts, that showed me how much lead to bake in. It began as a developer setting. Once the timing felt right, at least with AirPods, I took the setting out, so no one has to choose it. I also rowed workouts at different stroke rates. At the slowest rate, I checked that the cue still comes early enough to push a little harder before the stroke ends.
+I found the right timing by rowing with it. My test tools had the app measure how well I answered each cue, at the catch and at the end of the stroke. Over a few workouts, that showed me how much lead to bake in. It began as a developer setting. Once the timing felt right with my AirPods, I kept it as a headphones setting, since different headphones can have different delays. I also rowed workouts at different stroke rates. At the slowest rate, I checked that the cue still comes early enough to push a little harder before the stroke ends.
 
 ---
 

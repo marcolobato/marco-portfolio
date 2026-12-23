@@ -303,7 +303,10 @@ const { Content } = await render(post);
   /* WCAG AA accessibility: --color-slate (#808080) fails contrast in
      dark mode (~2.83:1 on the dark navy background). --color-charcoal
      auto-flips and passes AA easily in both light and dark themes. */
-  :global(.post-body img + em) {
+  /* video + em: the same caption style for a video, as in work/[slug].astro.
+     In a .md file, write the caption as a raw <em> right after </video>. */
+  :global(.post-body img + em),
+  :global(.post-body video + em) {
     display: block;
     font-size: var(--text-xs);
     color: var(--color-charcoal);

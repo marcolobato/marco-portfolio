@@ -68,12 +68,22 @@ Then I turned from the technical side to the design: mood boards, a light and a 
 ![Two Pyramid Darts screens side by side: a light screenshot mid-workout, and a dark exploration with pixel art rings like ripples on water](/images/writing/erg-games/04-pyramid-darts.png)
 *Left, Pyramid Darts mid-workout. Right, a first exploration with water and more of the pixel art style I started playing with.*
 
+<!-- Same video pattern as the project pages: inline style for width and corners.
+     autoplay + muted + loop plays it like a GIF; playsinline keeps it in the page
+     on iPhone; controls lets people pause it, which WCAG asks for on motion over 5 s. -->
+<video autoplay muted loop playsinline controls aria-label="Pyramid Darts in landscape, replaying a real row: a dart on the bull, then a miss when the stroke rate jumps to 31" style="width: 100%; border-radius: 8px; margin-top: var(--space-md); margin-bottom: var(--space-xs); display: block;">
+  <source src="/images/writing/erg-games/09-pyramid-darts.mp4" type="video/mp4" />
+</video>
+<em>Pyramid Darts in landscape. A dart on the bull, then a miss when my rate jumps to 31.</em>
+
 **Skipping Stones.** Once I had a game that worked and that I could train with, I could focus on what I love as a designer: the concept and how the game feels. I came up with skipping stones, inspired by the ripples you see on the water when you row. Beyond pace, it rewards power, so I get a real workout. A weak stroke sinks the stone short. It has three levels: Easy, Medium and Hard.
 
 Skipping Stones is the one I play most. I like the water. If I push too hard or come up short, I can see it at a glance in where the stone lands. I don’t have to read a number.
 
-![Skipping Stones with the power bars showing](/images/writing/erg-games/05-skipping-stones.png)
-*Skipping Stones, with the power bars.*
+<video autoplay muted loop playsinline controls aria-label="Skipping Stones in landscape with the power bars, replaying a real row: a stone on the bull, then one that falls short when the stroke rate jumps to 31" style="width: 100%; border-radius: 8px; margin-top: var(--space-md); margin-bottom: var(--space-xs); display: block;">
+  <source src="/images/writing/erg-games/08-skipping-stones.mp4" type="video/mp4" />
+</video>
+<em>Skipping Stones, with the power bars. On the bull, then a stone that falls short when my rate jumps to 31.</em>
 
 With the concept set, I designed for distance. I sized the game for portrait and landscape modes on my small phone, so I could read the numbers and the power graph from the seat.
 
@@ -109,9 +119,7 @@ Testing was tiring, too. At some point I got tired of rowing, so I built a pract
 
 ## What’s next
 
-Before I keep building without feedback, I’m making a landing page to see how many people want to try it. Sign up and you get 15-minute workouts for 15 days.
-
-[Landing page: the link and the sign-up form go here once the Rowing Games page is live.]
+Before I keep building without feedback, I’m making a landing page to see how many people want to try it. [Sign up](/rowing-games) and you get 15-minute workouts for 15 days.
 
 I think a lot of people only have short windows to work out, like a gap at the gym. I am one of them.
 
